@@ -1,0 +1,12 @@
+#!/bin/sh
+# All tests must pass before anything is pushed. dotnet test's own exit code decides (never pipe it through tail).
+root="$(git rev-parse --show-toplevel)"
+log="${TMPDIR:-/tmp}/w11di-prepush.txt"
+dotnet test "$root/W11DI.sln" --nologo -v q > "$log" 2>&1
+code=$?
+if [ $code -ne 0 ]; then
+  echo "pre-push: dotnet test failed (exit $code); last lines:" >&2
+  tail -n 20 "$log" >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+dist/
+# Driver packs and their index never go in the repo
+*.7z
+W11DI-index/

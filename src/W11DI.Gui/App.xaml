@@ -1,0 +1,14 @@
+<Application x:Class="W11DI.Gui.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:W11DI.Gui"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Theme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <local:BoolToVisibility x:Key="BoolToVis"/>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
